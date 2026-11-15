@@ -170,6 +170,13 @@ ninja
 For programs that create their own Vulkan instance and call the API of `include/vkd3d.h` directly,
 pass `-Denable_library=true` to a Windows build. It adds `vkd3d-proton.dll`, which exports that API and nothing else.
 
+#### Building without D3DKMT
+
+On Windows, vkd3d-proton opens a kernel device next to each D3D12 device and shares resources and fences
+through D3DKMT. Where a D3D runtime above vkd3d-proton does that itself, as in a user-mode display driver,
+pass `-Denable_d3dkmt=false`: vkd3d-proton then calls no D3DKMT function, and `ID3D12Device::CreateSharedHandle`
+and `OpenSharedHandle` return `E_NOTIMPL`, as on other platforms.
+
 ## Using vkd3d-proton
 
 The intended way to use vkd3d-proton is as native Win32 DLLs (d3d12.dll and d3d12core.dll).

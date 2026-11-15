@@ -6716,7 +6716,7 @@ static HRESULT STDMETHODCALLTYPE d3d12_device_CreateSharedHandle(d3d12_device_if
         ID3D12DeviceChild *object, const SECURITY_ATTRIBUTES *attributes, DWORD access,
         const WCHAR *name, HANDLE *handle)
 {
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(VKD3D_NO_D3DKMT)
     struct d3d12_device *device = impl_from_ID3D12Device(iface);
     const struct vkd3d_vk_device_procs *vk_procs;
     struct DxvkSharedTextureMetadata metadata;
@@ -6857,13 +6857,16 @@ static HRESULT STDMETHODCALLTYPE d3d12_device_CreateSharedHandle(d3d12_device_if
 
     FIXME("Creating shared handle for type of object %p unsupported.\n", object);
     return E_NOTIMPL;
+#elif defined(_WIN32)
+    FIXME("CreateSharedHandle is not supported in a build without D3DKMT.\n");
+    return E_NOTIMPL;
 #else
     FIXME("CreateSharedHandle can only be implemented in native Win32.\n");
     return E_NOTIMPL;
 #endif
 }
 
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(VKD3D_NO_D3DKMT)
 static inline bool handle_is_kmt_style(HANDLE handle)
 {
     return ((ULONG_PTR)handle & 0x40000000) && ((ULONG_PTR)handle - 2) % 4 == 0;
@@ -6873,7 +6876,7 @@ static inline bool handle_is_kmt_style(HANDLE handle)
 static HRESULT STDMETHODCALLTYPE d3d12_device_OpenSharedHandle(d3d12_device_iface *iface,
         HANDLE handle, REFIID riid, void **object)
 {
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(VKD3D_NO_D3DKMT)
     struct d3d12_device *device = impl_from_ID3D12Device(iface);
     const struct vkd3d_vk_device_procs *vk_procs;
     HRESULT hr;
@@ -7022,6 +7025,9 @@ static HRESULT STDMETHODCALLTYPE d3d12_device_OpenSharedHandle(d3d12_device_ifac
     }
 
     FIXME("Opening shared handle type %s unsupported\n", debugstr_guid(riid));
+    return E_NOTIMPL;
+#elif defined(_WIN32)
+    FIXME("OpenSharedHandle is not supported in a build without D3DKMT.\n");
     return E_NOTIMPL;
 #else
     FIXME("OpenSharedhandle can only be implemented in native Win32.\n");
