@@ -171,6 +171,11 @@ cd build
 ninja
 ```
 
+#### Building vkd3d-proton.dll
+
+For programs that create their own Vulkan instance and call the API of `include/vkd3d.h` directly,
+pass `-Denable_library=true` to a Windows build. It adds `vkd3d-proton.dll`, which exports that API and nothing else.
+
 #### Building without D3DKMT
 
 On Windows, vkd3d-proton opens a kernel device next to each D3D12 device and shares resources and fences
