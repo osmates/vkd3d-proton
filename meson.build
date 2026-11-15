@@ -20,6 +20,11 @@ enable_renderdoc          = get_option('enable_renderdoc')
 enable_descriptor_qa      = get_option('enable_descriptor_qa')
 enable_extended_emulation = get_option('enable_extended_emulation')
 enable_trace              = get_option('enable_trace')
+enable_library            = get_option('enable_library')
+
+if enable_library and vkd3d_platform != 'windows'
+  error('enable_library builds a Windows DLL only.')
+endif
 
 if enable_trace == 'auto'
   enable_trace = vkd3d_debug
