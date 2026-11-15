@@ -20,7 +20,7 @@
 #include "vkd3d_private.h"
 #include "vkd3d_d3dkmt.h"
 
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(VKD3D_NO_D3DKMT)
 
 void d3d12_device_open_kmt(struct d3d12_device *device)
 {
@@ -416,7 +416,7 @@ HRESULT d3d12_device_open_resource_descriptor(struct d3d12_device *device, HANDL
     return E_INVALIDARG;
 }
 
-#else /* _WIN32 */
+#else /* _WIN32 && !VKD3D_NO_D3DKMT */
 
 void d3d12_device_open_kmt(struct d3d12_device *device)
 {
@@ -446,4 +446,4 @@ void d3d12_resource_close_export_kmt(struct d3d12_resource *resource, struct d3d
 {
 }
 
-#endif /* _WIN32 */
+#endif /* _WIN32 && !VKD3D_NO_D3DKMT */

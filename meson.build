@@ -20,6 +20,7 @@ enable_renderdoc          = get_option('enable_renderdoc')
 enable_descriptor_qa      = get_option('enable_descriptor_qa')
 enable_extended_emulation = get_option('enable_extended_emulation')
 enable_trace              = get_option('enable_trace')
+enable_d3dkmt             = get_option('enable_d3dkmt')
 
 if enable_trace == 'auto'
   enable_trace = vkd3d_debug
@@ -52,6 +53,10 @@ endif
 
 if not enable_trace
   add_project_arguments('-DVKD3D_NO_TRACE_MESSAGES', language : 'c')
+endif
+
+if not enable_d3dkmt
+  add_project_arguments('-DVKD3D_NO_D3DKMT', language : 'c')
 endif
 
 enable_breadcrumbs = enable_trace
