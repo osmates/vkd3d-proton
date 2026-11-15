@@ -69,6 +69,9 @@ struct vkd3d_instance_create_info
 
     const char * const *optional_instance_extensions;
     uint32_t optional_instance_extension_count;
+
+    /* Chained to the VkInstanceCreateInfo of the instance. */
+    const void *vk_instance_create_info_next;
 };
 
 struct vkd3d_device_create_info
