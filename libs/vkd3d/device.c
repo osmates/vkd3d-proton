@@ -727,7 +727,7 @@ static HRESULT vkd3d_instance_init(struct vkd3d_instance *instance,
             user_extension_supported);
 
     instance_info.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
-    instance_info.pNext = NULL;
+    instance_info.pNext = create_info->vk_instance_create_info_next;
     instance_info.flags = 0;
     instance_info.pApplicationInfo = &application_info;
     instance_info.enabledLayerCount = 0;
